@@ -1,0 +1,26 @@
+[project]
+name = "agibot-a2-dora-node"
+version = "0.1.1"
+description = "AgiBot A2 humanoid vendor adapter — dora-rs node conforming to SPEC-VENDOR-NODE-V1"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "dora-rs>=1.0.1,<1.2",
+    "httpx>=0.27",
+    "pyarrow>=14",
+]
+
+[project.scripts]
+agibot-a2-dora-node = "agibot_a2_node.__main__:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agibot_a2_node*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

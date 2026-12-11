@@ -1,0 +1,47 @@
+# Mode B: pure-dora standalone dataflow for the AgiBot A2 vendor node.
+#
+# Demonstrates agibot-a2-dora-node running in isolation (zero ARP SDK required):
+# `cmd_driver` emits a `robot.heartbeat` envelope every 2 seconds, the vendor
+# node responds, and `printer` echoes `cmd_response`, `capabilities`, `state`,
+# and `safety_event`.
+#
+# Usage (offline fake HTTP backend):
+#   A2_FAKE_HTTP=1 dora run examples/dataflow-standalone.yml
+#
+# Usage (real AgiBot A2 on network):
+#   MOTION_HOST=192.168.100.100 SYSTEM_HOST=192.168.100.110 \
+#     dora run examples/dataflow-standalone.yml
+
+nodes:
+  - id: agibot_a2
+    path: python3
+    args: -m agibot_a2_node
+    env:
+      ROBOT_ID: agibot-a2-001
+      A2_FAKE_HTTP: "1"
+      HEARTBEAT_TIMEOUT_MS: "1000"
+      LOG_LEVEL: INFO
+    inputs:
+      cmd_request: cmd_driver/cmd_request
+    outputs:
+      - cmd_response
+      - capabilities
+      - state
+      - safety_event
+
+  - id: cmd_driver
+    path: cmd_driver.py
+    env:
+      ROBOT_ID: agibot-a2-001
+    inputs:
+      tick: dora/timer/secs/2
+    outputs:
+      - cmd_request
+
+  - id: printer
+    path: printer.py
+    inputs:
+      cmd_response: agibot_a2/cmd_response
+      capabilities: agibot_a2/capabilities
+      state: agibot_a2/state
+      safety_event: agibot_a2/safety_event

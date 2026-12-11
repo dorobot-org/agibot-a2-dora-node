@@ -1,0 +1,24 @@
+{
+  "vendor_profiles": ["a2-offline.profile.json"],
+  "principals": [
+    {
+      "subject": "operator",
+      "token_env": "A2_MCP_TOKEN"
+    }
+  ],
+  "grants": [
+    {
+      "principal": "operator",
+      "robot_glob": "agibot-a2-*",
+      "verb_allow": ["robot.*", "vendor.agibot.a2.*"]
+    }
+  ],
+  "mcp": {
+    "transport": "http",
+    "host": "127.0.0.1",
+    "port": 8778,
+    "mount_path": "/mcp",
+    "allow_rearm": true,
+    "keepalive_idle_s": null
+  }
+}

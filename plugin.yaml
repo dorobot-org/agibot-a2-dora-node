@@ -1,0 +1,20 @@
+id: agibot-a2
+version: 0.1.0
+class_path: agibot_a2_node.node:AgibotA2Node
+spec_version: "1.1.0"
+vendor: agibot
+model: a2
+inputs:
+  - cmd_request
+outputs:
+  - cmd_response
+  - capabilities
+  - state
+  - safety_event
+config:
+  heartbeat_timeout_ms: 1000
+  motion_host: "192.168.100.100"
+  motion_port: 56322
+  system_host: "192.168.100.110"
+  system_port: 51011
+restart_policy: on-failure
